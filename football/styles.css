@@ -1,0 +1,226 @@
+:root{
+  --grass-1:#0b2e1b;
+  --grass-2:#114a2b;
+  --grass-3:#16603a;
+  --chalk:#f4f7f2;
+  --chalk-soft:rgba(244,247,242,.72);
+  --lime:#c6f432;
+  --amber:#ffc83d;
+  --ink:#0a1a10;
+  --glass:rgba(10,30,18,.55);
+  --glass-line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:"Rubik","Segoe UI",Arial,sans-serif;
+  color:var(--chalk);
+  background:var(--grass-1);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+
+/* ---------- Pitch background ---------- */
+.pitch{
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.10), transparent 60%),
+    repeating-linear-gradient(90deg, var(--grass-2) 0 80px, var(--grass-3) 80px 160px);
+}
+.pitch::after{ /* vignette */
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse at center, transparent 35%, rgba(4,16,9,.85) 100%);
+}
+.pitch-lines{position:absolute; inset:0; width:100%; height:100%;}
+.floodlight{
+  position:absolute; top:-30vh; width:60vw; height:120vh;
+  background:radial-gradient(ellipse at top, rgba(255,255,230,.22), transparent 65%);
+  filter:blur(10px);
+  animation:flicker 7s ease-in-out infinite;
+}
+.fl-1{right:-15vw; transform:rotate(-18deg);}
+.fl-2{left:-15vw; transform:rotate(18deg); animation-delay:-3.5s;}
+@keyframes flicker{0%,100%{opacity:.85}50%{opacity:1}}
+
+/* ---------- Layout ---------- */
+.stage{
+  position:relative; z-index:1;
+  min-height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:72px 18px 40px;
+  gap:28px;
+}
+
+/* ---------- Construction tape ---------- */
+.tape{
+  position:fixed; left:-10vw; width:120vw; z-index:2;
+  background:repeating-linear-gradient(-45deg, var(--amber) 0 22px, #111 22px 44px);
+  padding:5px 0;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+  overflow:hidden; white-space:nowrap; direction:ltr;
+}
+.tape-track{
+  display:flex; width:max-content; direction:ltr;
+  background:var(--amber);
+  animation:marquee 40s linear infinite;
+}
+.tape-run{display:flex; flex-shrink:0;}
+.tape span{
+  color:#111; white-space:nowrap; direction:rtl;
+  font-weight:900; letter-spacing:.06em; font-size:.85rem;
+  padding:3px 14px;
+}
+.tape-top{top:18px; transform:rotate(-2deg);}
+.tape-bottom{bottom:18px; transform:rotate(1.5deg);}
+.tape-bottom .tape-track{animation-name:marquee-rev;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marquee-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* ---------- Card ---------- */
+.card{
+  width:min(560px,100%);
+  text-align:center;
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  border-radius:28px;
+  padding:36px 28px 30px;
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  animation:rise .9s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes rise{from{opacity:0; transform:translateY(24px)}to{opacity:1; transform:none}}
+
+.eyebrow{
+  margin:0 0 6px; font-size:.8rem; letter-spacing:.08em;
+  color:var(--chalk-soft); direction:ltr;
+}
+h1{
+  margin:0;
+  font-size:clamp(2.6rem, 9vw, 4.4rem);
+  font-weight:900; line-height:1.05;
+  letter-spacing:-.01em;
+}
+.hl{
+  color:var(--lime);
+  text-shadow:0 0 28px rgba(198,244,50,.45);
+}
+.lead{
+  margin:14px auto 0; max-width:30em;
+  color:var(--chalk-soft); font-size:1.05rem; line-height:1.7;
+}
+
+/* ---------- Ball ---------- */
+.ball-wrap{position:relative; height:130px; margin-bottom:6px;}
+.ball{
+  position:absolute; left:50%; top:0; width:74px; height:74px;
+  margin-left:-37px;
+  animation:bounce 1.4s cubic-bezier(.5,0,.5,1) infinite;
+}
+.ball svg{width:100%; height:100%; animation:spin 2.8s linear infinite; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));}
+.ball-shadow{
+  position:absolute; left:50%; bottom:6px; width:70px; height:12px; margin-left:-35px;
+  background:radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%);
+  animation:shadow 1.4s cubic-bezier(.5,0,.5,1) infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(44px) scale(1.04,.96)}
+}
+@keyframes shadow{
+  0%,100%{transform:scale(.55); opacity:.45}
+  50%{transform:scale(1); opacity:.9}
+}
+@keyframes spin{to{transform:rotate(-360deg)}}
+
+/* ---------- Scoreboard ---------- */
+.scoreboard{
+  margin:26px auto 0;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  gap:10px;
+  background:#06120b;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;
+  padding:12px 14px;
+  font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.6);
+}
+.team{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.team .name{font-weight:700; font-size:.95rem;}
+.team .score{
+  font-size:1.8rem; font-weight:900; color:var(--amber);
+  background:#0e1f14; border-radius:10px; min-width:46px; padding:2px 0;
+  text-shadow:0 0 12px rgba(255,200,61,.5);
+}
+.clock{
+  display:flex; flex-direction:column; align-items:center;
+  font-weight:700; font-size:1.05rem; direction:ltr;
+  padding:0 10px; border-inline:1px solid rgba(255,255,255,.08);
+  position:relative;
+}
+.clock small{font-size:.7rem; color:var(--chalk-soft); font-weight:500; direction:rtl;}
+.live{
+  position:absolute; top:-2px; right:2px;
+  width:7px; height:7px; border-radius:50%; background:#ff4d4d;
+  box-shadow:0 0 0 0 rgba(255,77,77,.7);
+  animation:pulse 1.6s infinite;
+}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+
+/* ---------- Progress ---------- */
+.progress{margin-top:26px;}
+.progress-track{
+  position:relative; height:12px; border-radius:999px;
+  background:rgba(255,255,255,.1);
+  overflow:visible;
+}
+.progress-fill{
+  position:absolute; inset-block:0; right:0; width:68%;
+  border-radius:inherit;
+  background:repeating-linear-gradient(-45deg, var(--lime) 0 10px, #a7d41f 10px 20px);
+  background-size:28px 28px;
+  animation:stripes 1s linear infinite, grow 1.6s .4s cubic-bezier(.2,.8,.2,1) both;
+}
+.progress-ball{
+  position:absolute; top:50%; right:68%;
+  transform:translate(50%,-50%); font-size:1.3rem; line-height:1;
+  animation:grow-ball 1.6s .4s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes stripes{to{background-position:28px 0}}
+@keyframes grow{from{width:0}}
+@keyframes grow-ball{from{right:0}}
+.progress-labels{
+  display:flex; justify-content:space-between;
+  margin-top:8px; font-size:.78rem; color:var(--chalk-soft);
+}
+
+/* ---------- Ticker ---------- */
+.ticker{
+  margin:22px 0 0; min-height:1.6em;
+  font-size:.95rem; color:var(--lime);
+  transition:opacity .35s, transform .35s;
+}
+.ticker.out{opacity:0; transform:translateY(6px);}
+
+/* ---------- Footer ---------- */
+.foot a{
+  font-size:.85rem; color:var(--chalk-soft); text-decoration:none;
+  border-bottom:1px dashed rgba(255,255,255,.3); padding-bottom:2px;
+}
+.foot a:hover{color:var(--chalk);}
+
+/* ---------- Mobile ---------- */
+@media (max-width:480px){
+  .card{padding:28px 18px 24px; border-radius:22px;}
+  .ball-wrap{height:110px;}
+  .ball{width:60px; height:60px; margin-left:-30px;}
+  .team .name{font-size:.82rem;}
+  .team .score{font-size:1.5rem; min-width:38px;}
+  .tape span{font-size:.75rem;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important;}
+}
