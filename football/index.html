@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>כדורגל · בבנייה</title>
-<meta name="description" content="משהו חדש עולה למגרש. האתר בבנייה.">
+<title>סיפורים מהדשא · אגדות שהיו באמת</title>
+<meta name="description" content="סיפורים מהדשא – אגדות שהיו באמת. ספר כדורגל אינטראקטיבי מאת דרור בן שיטרית.">
 <meta name="theme-color" content="#0b2e1b">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
 
 <div class="pitch" aria-hidden="true">
   <svg class="pitch-lines" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice">
-    <g fill="none" stroke="rgba(255,255,255,.16)" stroke-width="3">
+    <g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3">
       <rect x="30" y="30" width="940" height="580" rx="4"/>
       <line x1="500" y1="30" x2="500" y2="610"/>
       <circle cx="500" cy="320" r="90"/>
@@ -27,73 +27,64 @@
       <path d="M180 260 A70 70 0 0 1 180 380"/>
       <path d="M820 260 A70 70 0 0 0 820 380"/>
     </g>
-    <circle cx="500" cy="320" r="5" fill="rgba(255,255,255,.3)"/>
   </svg>
   <div class="floodlight fl-1"></div>
   <div class="floodlight fl-2"></div>
 </div>
 
-<main class="stage">
-  <div class="tape tape-top" aria-hidden="true"><div class="tape-track"><div class="tape-run"><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span></div><div class="tape-run"><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span></div></div></div>
+<main class="page">
 
-  <section class="card">
-    <div class="ball-wrap" aria-hidden="true">
-      <div class="ball">
-        <svg viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="48" fill="#fff" stroke="#111" stroke-width="2"/>
-          <path d="M50 30l19 14-7 22H38l-7-22z" fill="#111"/>
-          <path d="M50 30V3M69 44l25-8M62 66l15 22M38 66L23 88M31 44L6 36" stroke="#111" stroke-width="2.5" fill="none"/>
-        </svg>
-      </div>
-      <div class="ball-shadow"></div>
+  <header class="hero">
+    <div class="ball" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="48" fill="#fff" stroke="#111" stroke-width="2"/>
+        <path d="M50 30l19 14-7 22H38l-7-22z" fill="#111"/>
+        <path d="M50 30V3M69 44l25-8M62 66l15 22M38 66L23 88M31 44L6 36" stroke="#111" stroke-width="2.5" fill="none"/>
+      </svg>
     </div>
+    <h1>סיפורים <span class="hl">מהדשא</span></h1>
+    <p class="subtitle">אגדות שהיו באמת</p>
+    <p class="byline">דרור בן שיטרית</p>
+    <nav class="hero-actions">
+      <a class="btn btn-primary" href="#book">📖 לקריאת הספר</a>
+      <a class="btn btn-ghost" href="#video" id="videoNav" hidden>🎬 לסרטון</a>
+    </nav>
+  </header>
 
-    <p class="eyebrow">⚽ eviabs.com/football</p>
-    <h1>האתר <span class="hl">בבנייה</span></h1>
-    <p class="lead">השחקנים בחימום, הדשא נגזם והקווים מסומנים מחדש.<br>עוד מעט שריקת פתיחה.</p>
-
-    <div class="scoreboard" role="img" aria-label="לוח תוצאות: האתר 0, בנייה 0, בחימום">
-      <div class="team"><span class="name">האתר</span><span class="score">0</span></div>
-      <div class="clock"><span class="live"></span><span id="clock">00:00</span><small>חימום</small></div>
-      <div class="team"><span class="score">0</span><span class="name">בנייה</span></div>
+  <section class="panel" id="book">
+    <div class="panel-head">
+      <h2>הספר</h2>
+      <a class="link-out" href="https://online.fliphtml5.com/yddhvc/Dror-36Pgs_B5/" target="_blank" rel="noopener">פתיחה במסך מלא ↗</a>
     </div>
-
-    <div class="progress" aria-label="התקדמות">
-      <div class="progress-track"><div class="progress-fill"></div><span class="progress-ball">⚽</span></div>
-      <div class="progress-labels"><span>מתחם החימום</span><span>שריקת פתיחה</span></div>
+    <div class="book-frame">
+      <iframe
+        src="https://online.fliphtml5.com/yddhvc/Dror-36Pgs_B5/"
+        title="סיפורים מהדשא – ספר אינטראקטיבי"
+        loading="lazy"
+        allow="fullscreen"
+        allowfullscreen></iframe>
     </div>
-
-    <p class="ticker" id="ticker">מסמנים את קווי המגרש…</p>
+    <p class="hint">מדפדפים בגרירה של פינת הדף או בחצים. אפשר להגדיל עם כפתור המסך המלא.</p>
   </section>
 
-  <div class="tape tape-bottom" aria-hidden="true"><div class="tape-track"><div class="tape-run"><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span></div><div class="tape-run"><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span><span>בבנייה ⚠ </span></div></div></div>
+  <section class="panel" id="video" hidden>
+    <div class="panel-head">
+      <h2>הסרטון</h2>
+      <a class="link-out" href="media/video.mp4" download>⬇ הורדת הסרטון</a>
+    </div>
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="media/video-poster.jpg">
+        <source src="media/video.mp4" type="video/mp4">
+        הדפדפן שלך לא תומך בניגון וידאו. <a href="media/video.mp4" download>אפשר להוריד את הסרטון כאן</a>.
+      </video>
+    </div>
+  </section>
 
-  <footer class="foot"><a href="/">← חזרה ל־eviabs.com</a></footer>
+  <footer class="foot">
+    <p>⚽ סיפורים מהדשא · כל הזכויות שמורות למחבר, 2026</p>
+    <a href="/">← eviabs.com</a>
+  </footer>
 </main>
 
-<script>
-(function(){
-  var lines = [
-    'מסמנים את קווי המגרש…',
-    'מנפחים את הכדורים…',
-    'המאמן משרטט טקטיקה על הלוח…',
-    'הקהל מתחיל להתמלא ביציעים…',
-    'בודקים את הרשתות בשערים…',
-    'השופט מכין את המשרוקית…'
-  ];
-  var t = document.getElementById('ticker'), i = 0;
-  setInterval(function(){
-    t.classList.add('out');
-    setTimeout(function(){ i = (i + 1) % lines.length; t.textContent = lines[i]; t.classList.remove('out'); }, 350);
-  }, 3200);
-
-  var c = document.getElementById('clock'), s = 0;
-  setInterval(function(){
-    s = (s + 1) % 5400;
-    var m = Math.floor(s / 60), r = s % 60;
-    c.textContent = (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
-  }, 1000);
-})();
-</script>
 </body>
 </html>
